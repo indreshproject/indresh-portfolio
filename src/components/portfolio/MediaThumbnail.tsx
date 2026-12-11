@@ -25,21 +25,23 @@ export function MediaThumbnail({
   return (
     <div
       className={cn(
-        "relative aspect-video w-full overflow-hidden bg-muted",
+        "relative aspect-video w-full overflow-hidden rounded-xl bg-[#FAFAFA]",
         className
       )}
     >
       {showFallback ? (
         <div
           aria-label={alt}
-          className="relative flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-700 p-6 text-center text-zinc-100 dark:from-zinc-900 dark:via-zinc-800 dark:to-zinc-950"
+          className="relative flex h-full w-full flex-col items-center justify-center gap-2.5 bg-gradient-to-br from-[#FFF7ED] via-[#FAFAFA] to-[#ECFDF5] p-6 text-center text-[#111827]"
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-20 [background-image:radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"
+            className="pointer-events-none absolute inset-0 opacity-35 [background-image:radial-gradient(#059669_1px,transparent_1px)] [background-size:18px_18px]"
           />
-          <Layers className="relative size-6 text-zinc-300" />
-          <span className="relative line-clamp-1 max-w-[85%] text-xs font-medium tracking-wide text-zinc-200">
+          <span className="relative inline-flex size-10 items-center justify-center rounded-xl bg-white/90 text-[#059669] shadow-xs ring-1 ring-emerald-200/70">
+            <Layers className="size-5" />
+          </span>
+          <span className="relative line-clamp-1 max-w-[85%] text-xs font-semibold tracking-wide text-[#111827]">
             {fallbackLabel || alt}
           </span>
         </div>

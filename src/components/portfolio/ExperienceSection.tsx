@@ -1,181 +1,119 @@
-import { Briefcase, Code2, Database, Wrench } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Briefcase,
+  Database,
+  Gauge,
+  Layers,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 
-interface ExperienceItem {
-  role: string;
-  company: string;
-  period: string;
-  location: string;
-  highlights: string[];
-  metrics: string[];
-}
-
-const EXPERIENCES: ExperienceItem[] = [
+const EXPERIENCE_AND_STRENGTHS = [
   {
-    role: "Senior Frontend Engineer",
-    company: "Tech Mahindra",
-    period: "2024 — Present",
-    location: "India · Hybrid",
-    highlights: [
-      "Architected high-traffic React and Next.js App Router modules with Server Components, streaming Suspense boundaries, and granular route code-splitting.",
-      "Eliminated redundant client polling and duplicate network waterfalls by introducing normalized caching and request deduplication patterns.",
-      "Led frontend code reviews, accessibility audits (WCAG AA), and shared design-system adoption across cross-functional squads.",
-    ],
-    metrics: ["35% performance boost", "40% fewer API calls"],
+    eyebrow: "2024 — Present · Tech Mahindra",
+    title: "Senior Frontend Engineer",
+    description:
+      "Architected high-traffic React 19 and Next.js App Router modules with Server Components, streaming Suspense, and request deduplication.",
+    badge: "35% Perf Boost · -40% API Calls",
+    icon: Briefcase,
+    iconBg: "bg-[#ECFDF5] text-[#059669]",
   },
   {
-    role: "Frontend Software Engineer",
-    company: "Tech Mahindra",
-    period: "2022 — 2024",
-    location: "India",
-    highlights: [
-      "Engineered responsive enterprise dashboards and complex multi-step workflows using React, TypeScript, and Tailwind CSS.",
-      "Built reusable accessible UI primitives and standardized form validation, cutting UI defect rates across releases.",
-      "Collaborated closely with backend teams to define strict TypeScript API contracts and optimistic UI updates.",
-    ],
-    metrics: ["Type-safe UI architecture", "Component library lead"],
-  },
-];
-
-const SKILL_GROUPS = [
-  {
-    label: "Frontend",
-    icon: Code2,
-    skills: [
-      "React 19",
-      "Next.js App Router",
-      "TypeScript",
-      "Tailwind CSS",
-      "Shadcn UI",
-      "Base UI",
-      "HTML5 / CSS3",
-      "Web Accessibility",
-    ],
+    eyebrow: "2022 — 2024 · Tech Mahindra",
+    title: "Frontend Software Engineer",
+    description:
+      "Engineered responsive enterprise dashboards and multi-step workflows using React, TypeScript, and Tailwind CSS with strict API contracts.",
+    badge: "Component Library Lead",
+    icon: Layers,
+    iconBg: "bg-[#FFF7ED] text-[#EA580C]",
   },
   {
-    label: "Backend & DB",
+    eyebrow: "Core Strength",
+    title: "Performance Optimization",
+    description:
+      "Eliminating network waterfalls, optimizing bundle splitting, and tuning Core Web Vitals (LCP, INP, CLS) for instant user interactions.",
+    badge: "Lighthouse 98+ Focus",
+    icon: Gauge,
+    iconBg: "bg-[#ECFDF5] text-[#0D9488]",
+  },
+  {
+    eyebrow: "Core Strength",
+    title: "Scalable Architecture",
+    description:
+      "Modular feature-based codebases, strict TypeScript type safety, and predictable state management built for multi-squad velocity.",
+    badge: "End-to-End Type Safety",
+    icon: ShieldCheck,
+    iconBg: "bg-[#FFF7ED] text-[#EA580C]",
+  },
+  {
+    eyebrow: "Core Strength",
+    title: "Clean UI/UX & Accessibility",
+    description:
+      "Crafting intuitive interfaces with WCAG AA compliance, keyboard navigation, and reusable design-system primitives.",
+    badge: "WCAG AA Compliant",
+    icon: Sparkles,
+    iconBg: "bg-[#ECFDF5] text-[#059669]",
+  },
+  {
+    eyebrow: "Core Strength",
+    title: "Full-Stack Next.js & Neon DB",
+    description:
+      "Building resilient API routes, Server Actions, and serverless PostgreSQL schemas with Drizzle ORM, Zod validation, and edge caching.",
+    badge: "Serverless Postgres",
     icon: Database,
-    skills: [
-      "Node.js",
-      "Server Actions",
-      "REST APIs",
-      "PostgreSQL",
-      "Neon",
-      "Drizzle ORM",
-      "Zod",
-    ],
-  },
-  {
-    label: "Tools & Testing",
-    icon: Wrench,
-    skills: [
-      "Git & GitHub",
-      "Turbopack / Vite",
-      "Playwright",
-      "Vitest",
-      "Storybook",
-      "Vercel",
-      "Chrome DevTools",
-    ],
+    iconBg: "bg-[#FFF7ED] text-[#F97316]",
   },
 ] as const;
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="border-b border-border/60 py-20 sm:py-24">
+    <section id="experience" className="bg-white py-10 sm:py-14">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-            Background
-          </p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Experience &amp; Technical Stack
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-            Over 4 years building maintainable frontend architecture, measurable
-            Core Web Vitals wins, and end-to-end TypeScript applications.
-          </p>
-        </div>
-
-        <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <div className="relative space-y-10 pl-7 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-px before:bg-border">
-              {EXPERIENCES.map((exp) => (
-                <div key={`${exp.company}-${exp.period}`} className="relative">
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-[25px] top-1.5 flex size-4 items-center justify-center rounded-full border-2 border-foreground bg-background"
-                  />
-
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <div>
-                      <h3 className="text-lg font-semibold tracking-tight text-foreground">
-                        {exp.role}
-                      </h3>
-                      <p className="mt-0.5 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
-                        <Briefcase className="size-3.5" />
-                        {exp.company} · {exp.location}
-                      </p>
-                    </div>
-                    <Badge variant="outline" className="font-mono text-xs">
-                      {exp.period}
-                    </Badge>
-                  </div>
-
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {exp.metrics.map((metric) => (
-                      <Badge
-                        key={metric}
-                        variant="secondary"
-                        className="rounded-md font-medium"
-                      >
-                        {metric}
-                      </Badge>
-                    ))}
-                  </div>
-
-                  <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-muted-foreground">
-                    {exp.highlights.map((bullet) => (
-                      <li key={bullet} className="flex gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className="mt-2 size-1.5 shrink-0 rounded-full bg-foreground/50"
-                        />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+        <div className="rounded-3xl bg-[#ECFDF5] px-6 py-14 sm:px-10 sm:py-16 lg:px-12">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#059669]">
+              Experience &amp; Why Hire Me
+            </p>
+            <h2 className="mt-2.5 text-3xl font-bold tracking-tight sm:text-4xl">
+              <span className="brand-gradient-text">
+                Proven Impact &amp; Engineering Strengths
+              </span>
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-[#4B5563]">
+              Over 4 years of production experience at Tech Mahindra combined
+              with deep expertise in modern frontend architecture and full-stack
+              Next.js delivery.
+            </p>
           </div>
 
-          <div className="space-y-4 lg:col-span-5">
-            {SKILL_GROUPS.map((group) => {
-              const Icon = group.icon;
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {EXPERIENCE_AND_STRENGTHS.map((item) => {
+              const Icon = item.icon;
               return (
-                <Card key={group.label} className="border-border/80">
-                  <CardHeader className="pb-3">
-                    <CardTitle className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                      <Icon className="size-4 text-foreground" />
-                      {group.label}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="flex flex-wrap gap-2">
-                      {group.skills.map((skill) => (
-                        <Badge
-                          key={skill}
-                          variant="outline"
-                          className="rounded-md px-2.5 py-1 text-xs font-medium"
-                        >
-                          {skill}
-                        </Badge>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
+                <article
+                  key={item.title}
+                  className="flex flex-col rounded-xl border border-emerald-100/80 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <span
+                      className={`inline-flex size-11 shrink-0 items-center justify-center rounded-xl ${item.iconBg}`}
+                    >
+                      <Icon className="size-5" />
+                    </span>
+                    <span className="rounded-full bg-[#FAFAFA] px-3 py-1 text-[11px] font-semibold text-[#4B5563]">
+                      {item.badge}
+                    </span>
+                  </div>
+
+                  <p className="mt-5 text-[11px] font-semibold uppercase tracking-wider text-[#059669]">
+                    {item.eyebrow}
+                  </p>
+                  <h3 className="mt-1.5 text-lg font-bold tracking-tight text-[#111827]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-[#4B5563]">
+                    {item.description}
+                  </p>
+                </article>
               );
             })}
           </div>
